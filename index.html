@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>For Jyotii ✨</title>
+<title>Aryan Wife 💝</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
@@ -11,30 +11,59 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body, html {
     width: 100%; height: 100%; overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #2e2775 0%, #161342 60%, #09071f 100%);
-    font-family: 'Great Vibes', cursive;
+    background: radial-gradient(circle at 50% 35%, #2f287a 0%, #171347 58%, #090721 100%);
+    font-family: 'Poppins', sans-serif;
   }
   canvas { display: block; width: 100%; height: 100%; }
+
   #overlay {
-    position: fixed; inset: 0; background: rgba(9, 7, 31, 0.88);
+    position: fixed; inset: 0; background: rgba(9, 7, 33, 0.9);
     display: flex; flex-direction: column; justify-content: center; align-items: center;
-    z-index: 10; color: #fff; cursor: pointer; transition: opacity 0.8s ease;
+    z-index: 20; color: #fff; cursor: pointer; transition: opacity 0.8s ease;
   }
   #overlay button {
-    padding: 15px 36px; font-size: 20px; border: 1px solid rgba(255,255,255,0.45);
+    padding: 15px 38px; font-size: 20px; border: 1px solid rgba(255,255,255,0.45);
     border-radius: 50px; background: rgba(255, 182, 193, 0.22); color: #fff;
-    backdrop-filter: blur(8px); box-shadow: 0 0 28px rgba(255, 182, 193, 0.6);
-    font-family: sans-serif; letter-spacing: 1.5px; cursor: pointer;
+    backdrop-filter: blur(8px); box-shadow: 0 0 30px rgba(255, 182, 193, 0.65);
+    letter-spacing: 1.5px; cursor: pointer;
   }
+
+  /* Glowing Calligraphy Name */
   #name-box {
-    position: fixed; bottom: 11%; width: 100%; text-align: center;
-    font-size: clamp(3.5rem, 9vw, 6rem); color: #fff;
-    text-shadow: 0 0 12px #fff, 0 0 28px #ffb6c1, 0 0 45px #ff69b4;
-    opacity: 0; transform: scale(0.85) translateY(15px);
-    transition: all 2.5s ease;
-    pointer-events: none; z-index: 5;
+    position: fixed; bottom: 8%; width: 100%; text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 7.5vw, 5.2rem); color: #fff;
+    text-shadow: 0 0 12px #fff, 0 0 28px #ffb6c1, 0 0 48px #ff69b4;
+    opacity: 0; transform: scale(0.8) translateY(15px);
+    transition: all 2.2s ease;
+    pointer-events: none; z-index: 10;
   }
   #name-box.show { opacity: 1; transform: scale(1) translateY(0); }
+
+  /* Side Romantic Message Card */
+  #side-msg {
+    position: fixed; right: 4%; top: 50%; transform: translateY(-50%) translateX(30px);
+    max-width: 250px; padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 192, 203, 0.35);
+    border-radius: 18px; backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.2);
+    color: #ffe6ee; font-size: 0.92rem; line-height: 1.55;
+    opacity: 0; transition: all 2s ease;
+    pointer-events: none; z-index: 10;
+  }
+  #side-msg.show { opacity: 1; transform: translateY(-50%) translateX(0); }
+  #side-msg span {
+    display: block; margin-top: 8px; font-weight: 500; color: #ffb6c1; font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    #side-msg {
+      right: 50%; top: 10%; transform: translateX(50%) translateY(-15px);
+      max-width: 85%; text-align: center; padding: 10px 16px; font-size: 0.85rem;
+    }
+    #side-msg.show { transform: translateX(50%) translateY(0); }
+  }
 </style>
 </head>
 <body>
@@ -43,12 +72,16 @@
   <button>✨ Tap to Open ✨</button>
 </div>
 
-<!-- Yahan apna pasandida naam badal sakte hain -->
-<div id="name-box">Jyotii</div>
+<!-- Side Message -->
+<div id="side-msg">
+  "Apsara jaisi ho tum, chaand sitaron se bhi zyada khoobsurat... Meri har khushi tumse hi hai."
+  <span>— Forever Yours, Aryan ❤️</span>
+</div>
+
+<!-- Name below Portrait -->
+<div id="name-box">Aryan Wife 💝</div>
 
 <canvas id="scene"></canvas>
-
-<!-- Hidden MP4 player jo sirf audio bajayega -->
 <video id="bgm" src="song.mp4" loop playsinline style="display:none;"></video>
 
 <script>
@@ -63,44 +96,86 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// Stars
-const stars = Array.from({ length: 140 }, () => ({
+// Twinkling Stars
+const stars = Array.from({ length: 150 }, () => ({
   x: Math.random() * W, y: Math.random() * H * 0.85,
   r: Math.random() * 1.8 + 0.4, a: Math.random(), s: Math.random() * 0.02 + 0.005
 }));
 
-// Floating Petals
-const petals = Array.from({ length: 55 }, () => ({
+// Floating Ambient Petals & Butterflies
+const ambientPetals = Array.from({ length: 50 }, () => ({
   x: Math.random() * W, y: Math.random() * H,
-  size: Math.random() * 7 + 4,
-  vx: (Math.random() - 0.5) * 0.9, vy: Math.random() * 0.8 + 0.3,
-  angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.04,
+  size: Math.random() * 6 + 4,
+  vx: (Math.random() - 0.5) * 0.8, vy: Math.random() * 0.7 + 0.25,
+  angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.05,
   color: Math.random() > 0.35 ? 'rgba(255, 192, 203, 0.9)' : 'rgba(255, 255, 255, 0.9)'
 }));
 
-// Load & Clean Black Background from Photo automatically
+// Portrait & Particle Assembly System
 const rawImg = new Image();
 rawImg.src = 'photo.png';
-let cleanCanvas = null;
+let portraitParticles = [];
+let softPortrait = null;
+let drawRect = { x: 0, y: 0, w: 0, h: 0 };
 
 rawImg.onload = () => {
+  const targetH = H * 0.50;
+  const scale = Math.min((W * 0.72) / rawImg.width, targetH / rawImg.height);
+  const iw = Math.floor(rawImg.width * scale);
+  const ih = Math.floor(rawImg.height * scale);
+  const ix = Math.floor((W - iw) / 2);
+  const iy = Math.floor(H * 0.16);
+  drawRect = { x: ix, y: iy, w: iw, h: ih };
+
+  // Create soft-edged portrait canvas (hides rectangular box edges)
   const off = document.createElement('canvas');
-  off.width = rawImg.width;
-  off.height = rawImg.height;
+  off.width = iw; off.height = ih;
   const octx = off.getContext('2d');
-  octx.drawImage(rawImg, 0, 0);
-  const imgData = octx.getImageData(0, 0, off.width, off.height);
-  const d = imgData.data;
-  for (let i = 0; i < d.length; i += 4) {
-    if (d[i] < 18 && d[i+1] < 18 && d[i+2] < 18) {
-      d[i+3] = 0;
+  octx.drawImage(rawImg, 0, 0, iw, ih);
+
+  // Apply radial soft mask so edges blend into night sky
+  octx.globalCompositeOperation = 'destination-in';
+  const grad = octx.createRadialGradient(iw/2, ih/2, iw*0.22, iw/2, ih/2, iw*0.48);
+  grad.addColorStop(0, 'rgba(0,0,0,1)');
+  grad.addColorStop(0.75, 'rgba(0,0,0,0.85)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  octx.fillStyle = grad;
+  octx.fillRect(0, 0, iw, ih);
+  octx.globalCompositeOperation = 'source-over';
+  softPortrait = off;
+
+  // Sample pixels to create assembling petal/butterfly particles
+  const pCanvas = document.createElement('canvas');
+  pCanvas.width = iw; pCanvas.height = ih;
+  const pctx = pCanvas.getContext('2d');
+  pctx.drawImage(softPortrait, 0, 0);
+  const data = pctx.getImageData(0, 0, iw, ih).data;
+
+  const step = Math.max(5, Math.floor(iw / 65));
+  portraitParticles = [];
+  for (let y = 0; y < ih; y += step) {
+    for (let x = 0; x < iw; x += step) {
+      const idx = (y * iw + x) * 4;
+      const alpha = data[idx + 3];
+      if (alpha > 60) {
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * Math.max(W, H) * 0.65 + 100;
+        portraitParticles.push({
+          tx: ix + x, ty: iy + y,
+          x: ix + iw/2 + Math.cos(angle) * dist,
+          y: iy + ih/2 + Math.sin(angle) * dist,
+          color: `rgba(${r},${g},${b},${alpha/255})`,
+          size: step * 0.78,
+          rot: Math.random() * Math.PI * 2,
+          speed: 0.025 + Math.random() * 0.025
+        });
+      }
     }
   }
-  octx.putImageData(imgData, 0, 0);
-  cleanCanvas = off;
 };
 
-let started = false, revealProgress = 0;
+let started = false, startTime = 0;
 
 document.getElementById('overlay').addEventListener('click', () => {
   document.getElementById('overlay').style.opacity = '0';
@@ -109,19 +184,22 @@ document.getElementById('overlay').addEventListener('click', () => {
   bgm.muted = false;
   bgm.play().catch(() => {});
   started = true;
-  setTimeout(() => document.getElementById('name-box').classList.add('show'), 2600);
+  startTime = performance.now();
+
+  setTimeout(() => document.getElementById('name-box').classList.add('show'), 3200);
+  setTimeout(() => document.getElementById('side-msg').classList.add('show'), 4200);
 });
 
 function drawClouds(t) {
   ctx.save();
   for (let layer = 0; layer < 3; layer++) {
-    ctx.fillStyle = layer === 0 ? 'rgba(85, 76, 165, 0.45)' :
-                    layer === 1 ? 'rgba(115, 105, 198, 0.55)' : 'rgba(150, 140, 230, 0.65)';
+    ctx.fillStyle = layer === 0 ? 'rgba(85, 76, 165, 0.48)' :
+                    layer === 1 ? 'rgba(118, 108, 202, 0.58)' : 'rgba(155, 145, 235, 0.68)';
     ctx.beginPath();
     ctx.moveTo(0, H);
-    const baseH = H - (85 - layer * 26);
+    const baseH = H - (95 - layer * 28);
     for (let x = 0; x <= W + 60; x += 35) {
-      const y = baseH + Math.sin(x * 0.014 + t * 0.0012 * (layer + 1) + layer) * 20;
+      const y = baseH + Math.sin(x * 0.013 + t * 0.0012 * (layer + 1) + layer) * 22;
       ctx.lineTo(x, y);
     }
     ctx.lineTo(W, H);
@@ -134,6 +212,7 @@ function drawClouds(t) {
 function animate(t) {
   ctx.clearRect(0, 0, W, H);
 
+  // Stars
   stars.forEach(s => {
     s.a += s.s;
     ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + Math.abs(Math.sin(s.a)) * 0.7})`;
@@ -142,25 +221,46 @@ function animate(t) {
     ctx.fill();
   });
 
-  if (started && cleanCanvas) {
-    if (revealProgress < 1) revealProgress += 0.005;
-    const scale = Math.min((W * 0.82) / cleanCanvas.width, (H * 0.52) / cleanCanvas.height);
-    const iw = cleanCanvas.width * scale;
-    const ih = cleanCanvas.height * scale;
-    const ix = (W - iw) / 2;
-    const iy = H * 0.17;
+  if (started && softPortrait) {
+    const elapsed = (t - startTime) / 1000;
+    // Smoothly fade in full portrait after particles assemble (~2.5s - 4.5s)
+    const imgAlpha = Math.max(0, Math.min(1, (elapsed - 2.0) / 2.2));
+    if (imgAlpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = imgAlpha;
+      ctx.shadowColor = 'rgba(255, 182, 193, 0.75)';
+      ctx.shadowBlur = 35;
+      ctx.drawImage(softPortrait, drawRect.x, drawRect.y, drawRect.w, drawRect.h);
+      ctx.restore();
+    }
 
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, revealProgress * 1.25);
-    ctx.shadowColor = 'rgba(255, 182, 193, 0.75)';
-    ctx.shadowBlur = 35;
-    ctx.drawImage(cleanCanvas, ix, iy, iw, ih);
-    ctx.restore();
+    // Draw & animate assembling petal/butterfly particles
+    const particleAlpha = Math.max(0, 1 - Math.max(0, (elapsed - 3.2) / 1.8));
+    if (particleAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = particleAlpha;
+      portraitParticles.forEach(p => {
+        p.x += (p.tx - p.x) * p.speed;
+        p.y += (p.ty - p.y) * p.speed;
+        p.rot += 0.05;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
   }
 
+  // Bottom Clouds
   drawClouds(t);
 
-  petals.forEach(p => {
+  // Ambient Floating Petals
+  ambientPetals.forEach(p => {
     p.x += p.vx + Math.sin(t * 0.001 + p.angle) * 0.35;
     p.y += p.vy;
     p.angle += p.spin;
